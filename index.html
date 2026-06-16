@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV ParkCharge - Find EV Charging Stations Near Parks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">⚡</div>
+            EV ParkCharge
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#cities">Cities</a></li>
+            <li><a href="#stations">Stations</a></li>
+            <li><a href="login.html">Admin Login</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="ev-icon">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.67 17.86L17.36 10.12C17.19 8.82 16.16 7.91 14.96 7.91H10.91L10.57 5.91C10.41 5.04 9.68 4.38 8.78 4.38H5.5C4.12 4.38 3 5.5 3 6.88V18.12C3 19.5 4.12 20.62 5.5 20.62H9.58C10.58 20.62 11.45 20 11.58 19L12.04 16H14.91L14.41 19C14.25 19.96 13.46 20.62 12.45 20.62H5.5C4.67 20.62 4 19.95 4 19.12V6.88C4 6.05 4.67 5.38 5.5 5.38H8.78C9.19 5.38 9.56 5.55 9.82 5.84L10.23 8H14.96C15.52 8 16.04 8.42 16.13 9L17.5 18L20.22 19C20.7 19.27 21.26 19 21.38 18.46L21.68 16.23C21.82 15.55 21.47 14.87 20.84 14.59L18.67 17.86Z" fill="#0F2A1D"/>
+                    </svg>
+                </div>
+                <h1>Find EV Charging Stations Near Parks Instantly</h1>
+                <p>Discover eco-friendly charging stations near beautiful parks in your city. Book your slot and power up your electric vehicle with ease.</p>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search by city or station name...">
+                    <button type="button" class="search-btn">🔍 Find Station</button>
+                    <button type="button" id="findNearestBtn" class="find-nearest-btn">📍 Find Nearest Station</button>
+                </div>
+                <p id="locationStatus" class="location-status" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cities Section -->
+    <section class="section cities-section" id="cities">
+        <div class="container">
+            <h2 class="section-title">Select a City</h2>
+            <div class="cities-grid">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stations Section -->
+    <section class="section stations-section" id="stations">
+        <div class="container">
+            <h2 class="section-title">EV Charging Stations</h2>
+            <p id="stationsDistanceHint" class="stations-distance-hint" hidden>Sorted by distance from your location (nearest first).</p>
+            <div class="stations-grid">
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close">✕</button>
+            <h2>🔋 Book Charging Slot</h2>
+            <div class="success-message">
+                ✅ Booking confirmed successfully!
+            </div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="bookingName">Full Name</label>
+                    <input type="text" id="bookingName" placeholder="Enter your name" required>
+                    <span class="error-message">Please enter your name</span>
+                </div>
+                <div class="form-group">
+                    <label for="bookingDate">Booking Date</label>
+                    <input type="date" id="bookingDate" required>
+                    <span class="error-message">Please select a valid date</span>
+                </div>
+                <div class="form-group">
+                    <label for="bookingTimeSlot">Booking Time Slot</label>
+                    <input type="hidden" id="bookingTimeSlot">
+                    <div id="bookingTimeSlots" class="time-slots-grid" aria-label="Select a 30-minute time slot"></div>
+                    <span class="error-message">Please select a valid time slot</span>
+                </div>
+                <div class="form-group">
+                    <label for="bookingPhone">Phone Number</label>
+                    <input type="tel" id="bookingPhone" placeholder="Enter your phone number" required>
+                    <span class="error-message">Please enter a valid phone number</span>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    ✅ Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 EV ParkCharge. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

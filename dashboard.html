@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EV ParkCharge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">⚡</div>
+            EV ParkCharge
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#cities">Cities</a></li>
+            <li><a href="index.html#stations">Stations</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Dashboard Page -->
+    <div class="dashboard-page">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1>📊 <span id="stationTitle">Admin</span> Dashboard</h1>
+            <button id="logoutBtn" class="btn btn-warning">
+                🚪 Logout
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalBookings">0</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="todayBookings">0</div>
+                <div class="stat-label">Today's Bookings</div>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="dashboard-search">
+            <input type="text" id="searchBookings" placeholder="Search bookings by name, station, city, date, or phone...">
+        </div>
+
+        <!-- Bookings Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2>📋 Booking Details</h2>
+                <div class="table-actions">
+                    <button id="clearAllBtn" class="btn btn-danger">
+                        🗑️ Clear All Bookings
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Station</th>
+                            <th>City</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Phone</th>
+                            <th>Cost</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <!-- Bookings will be rendered by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="no-results" id="noResultsMessage" style="display: none;">
+                No bookings found matching your search.
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

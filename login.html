@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - EV ParkCharge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div class="login-page">
+        <div class="login-container">
+            <!-- Logo -->
+            <div class="login-logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M18.67 17.86L17.36 10.12C17.19 8.82 16.16 7.91 14.96 7.91H10.91L10.57 5.91C10.41 5.04 9.68 4.38 8.78 4.38H5.5C4.12 4.38 3 5.5 3 6.88V18.12C3 19.5 4.12 20.62 5.5 20.62H9.58C10.58 20.62 11.45 20 11.58 19L12.04 16H14.91L14.41 19C14.25 19.96 13.46 20.62 12.45 20.62H5.5C4.67 20.62 4 19.95 4 19.12V6.88C4 6.05 4.67 5.38 5.5 5.38H8.78C9.19 5.38 9.56 5.55 9.82 5.84L10.23 8H14.96C15.52 8 16.04 8.42 16.13 9L17.5 18L20.22 19C20.7 19.27 21.26 19 21.38 18.46L21.68 16.23C21.82 15.55 21.47 14.87 20.84 14.59L18.67 17.86Z"
+                        fill="#0F2A1D" />
+                </svg>
+            </div>
+
+            <h1>Admin Login</h1>
+            <p class="login-subtitle">Access dashboard to manage bookings</p>
+
+            <!-- Error Message -->
+            <div class="login-error">
+                ❌ Invalid username or password. Please try again.
+            </div>
+
+            <!-- Login Form -->
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    🚀 Login to Dashboard
+                </button>
+            </form>
+
+            <!-- Credentials Hint -->
+            <div class="login-hint">
+                <p><strong>Admin:</strong> admin / 1234</p>
+                <p style="margin-top: 0.5rem;">Or use station-specific credentials</p>
+            </div>
+
+            <!-- Register New Station Link -->
+            <div class="register-link-wrap">
+                <span>New station owner?</span>
+                <button type="button" id="openRegModalBtn" class="register-link-btn">➕ Register New EV Station</button>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="login-back">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== Registration Modal ===================== -->
+    <div class="reg-modal-overlay" id="regModalOverlay">
+        <div class="reg-modal">
+            <button class="reg-modal-close" id="closeRegModalBtn" title="Close">✕</button>
+
+            <div class="reg-modal-header">
+                <div class="reg-modal-icon">⚡</div>
+                <h2>Register EV Station</h2>
+                <p>Fill in your station details to create an admin account</p>
+            </div>
+
+            <!-- Registration Success Banner -->
+            <div class="reg-success" id="regSuccess">
+                ✅ Station registered successfully! You can now login.
+            </div>
+
+            <!-- Registration Form -->
+            <form id="regForm" class="reg-form" novalidate>
+
+                <div class="reg-form-grid">
+                    <!-- Station Name -->
+                    <div class="form-group reg-full">
+                        <label for="regName">Station Name *</label>
+                        <input type="text" id="regName" placeholder="e.g. Ather Grid Charging Station"
+                            autocomplete="off">
+                        <span class="error-message">Station name is required.</span>
+                    </div>
+
+                    <!-- City -->
+                    <div class="form-group">
+                        <label for="regCity">City *</label>
+                        <input type="text" id="regCity" placeholder="e.g. Visakhapatnam" autocomplete="off">
+                        <span class="error-message">City is required.</span>
+                    </div>
+
+                    <!-- Charging Type -->
+                    <div class="form-group">
+                        <label for="regType">Charging Type *</label>
+                        <select id="regType" class="reg-select">
+                            <option value="">-- Select Type --</option>
+                            <option value="Fast Charging">Fast Charging</option>
+                            <option value="AC Charging">AC Charging</option>
+                            <option value="Slow Charging">Slow Charging</option>
+                            <option value="Standard Charging">Standard Charging</option>
+                        </select>
+                        <span class="error-message">Please select a charging type.</span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group reg-full">
+                        <label for="regAddress">Full Address *</label>
+                        <input type="text" id="regAddress" placeholder="e.g. RK Beach Road, Visakhapatnam - 530002"
+                            autocomplete="off">
+                        <span class="error-message">Address is required.</span>
+                    </div>
+
+                    <!-- Ports -->
+                    <div class="form-group">
+                        <label for="regPorts">Number of Ports *</label>
+                        <input type="number" id="regPorts" placeholder="e.g. 4" min="1" max="50">
+                        <span class="error-message">Enter a valid port count (≥ 1).</span>
+                    </div>
+
+                    <!-- Cost -->
+                    <div class="form-group">
+                        <label for="regCost">Cost per 30 min (₹) *</label>
+                        <input type="number" id="regCost" placeholder="e.g. 75" min="1">
+                        <span class="error-message">Enter a valid cost (≥ 1).</span>
+                    </div>
+
+                    <!-- Parking -->
+                    <div class="form-group">
+                        <label for="regParking">Parking *</label>
+                        <select id="regParking" class="reg-select">
+                            <option value="">-- Select --</option>
+                            <option value="Available">Available</option>
+                            <option value="Limited">Limited</option>
+                            <option value="Unavailable">Unavailable</option>
+                        </select>
+                        <span class="error-message">Please select parking status.</span>
+                    </div>
+
+                    <!-- Map Link -->
+                    <div class="form-group">
+                        <label for="regMapLink">Google Maps Link *</label>
+                        <input type="url" id="regMapLink" placeholder="https://maps.google.com/..." autocomplete="off">
+                        <span class="error-message">Enter a valid URL (starting with http).</span>
+                    </div>
+
+                    <!-- Image URL (optional) -->
+                    <div class="form-group reg-full">
+                        <label for="regImage">Station Image URL <span class="reg-optional">(optional)</span></label>
+                        <input type="url" id="regImage" placeholder="https://... (leave blank for default image)"
+                            autocomplete="off">
+                        <span class="error-message">Enter a valid image URL or leave blank.</span>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="reg-divider reg-full">
+                        <span>🔐 Login Credentials</span>
+                    </div>
+
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label for="regUsername">Username *</label>
+                        <input type="text" id="regUsername" placeholder="e.g. station_vizag" autocomplete="off">
+                        <span class="error-message">Username is required and must be unique.</span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="regPassword">Password *</label>
+                        <input type="password" id="regPassword" placeholder="Create a password"
+                            autocomplete="new-password">
+                        <span class="error-message">Password must be at least 4 characters.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary reg-submit-btn">
+                    ✅ Register Station
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

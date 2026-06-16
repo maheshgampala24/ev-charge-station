@@ -1,0 +1,17 @@
+# EV Station Registration Feature
+
+## Planning
+- [x] Read all existing files (login.html, dashboard.html, script.js, style.css)
+- [x] Write implementation plan
+
+## Execution
+- [ ] **login.html** — Add register link + registration modal HTML
+- [ ] **style.css** — Add registration modal styles + select input styles
+- [ ] **script.js**
+  - [ ] Add `getRegisteredStations()` and `getAllStations()` helpers
+  - [ ] Update [initHomePage()](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/script.js#61-67) to use `getAllStations()`
+  - [ ] Update [initLoginPage()](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/script.js#700-738) to check registered stations
+  - [ ] Add `openRegModal()`, `closeRegModal()`, `handleRegSubmit()` with validation
+
+## Verification
+- [ ] Manual browser test of all registration scenarios

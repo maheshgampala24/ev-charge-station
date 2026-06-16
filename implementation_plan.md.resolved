@@ -1,0 +1,76 @@
+# EV Station Registration System
+
+Adds a "Register New EV Station" flow to [login.html](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/login.html) via a full-screen modal. Registered stations are saved to `localStorage` (`evStations` key), merged with the hardcoded dataset, and immediately available for login, booking, and homepage display.
+
+## Proposed Changes
+
+---
+
+### Login Page UI
+
+#### [MODIFY] [login.html](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/login.html)
+- Add a **"Register New EV Station"** button/link below the login form.
+- Add a **registration modal** (full-screen overlay) with all required fields and a close button.
+
+**Form fields in the modal:**
+
+| Field | Input Type |
+|---|---|
+| Station Name | text |
+| City | text |
+| Address | text |
+| Number of Ports | number |
+| Charging Type | select (Fast / AC / Slow) |
+| Parking | select (Available / Limited / Unavailable) |
+| Cost per 30 min (₹) | number |
+| Station Image URL | url (optional, falls back to default) |
+| Google Maps Link | url |
+| Username | text |
+| Password | password |
+
+---
+
+### Styles
+
+#### [MODIFY] [style.css](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/style.css)
+- Add styles for:
+  - `.register-link` — styled link below the login form
+  - `.reg-modal-overlay` / `.reg-modal` — full-screen registration modal matching existing green theme
+  - `.reg-success` — green success banner inside the modal
+  - Select input styling consistent with existing `.form-group input`
+
+---
+
+### JavaScript Logic
+
+#### [MODIFY] [script.js](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/script.js)
+
+1. **`getRegisteredStations()`** — reads `evStations` from `localStorage`, returns array.
+2. **`getAllStations()`** — merges hardcoded `stations` + registered stations; used everywhere instead of `stations` directly.
+3. **Update [initHomePage()](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/script.js#61-67)** — use `getAllStations()` so registered stations show on homepage.
+4. **Update [initLoginPage()](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/script.js#700-738)** — check credentials against `getAllStations()` (covers registered stations).
+5. **`openRegModal()` / `closeRegModal()`** — show/hide the registration modal.
+6. **`handleRegSubmit()`** — validates all fields, checks username uniqueness across all stations, saves to `localStorage`, shows success, closes modal.
+7. **Validation rules:**
+   - All fields required (image URL is optional)
+   - `ports` and `cost` must be positive numbers
+   - `mapLink` must be a valid URL (starts with `http`)
+   - Username must be unique across hardcoded + registered stations
+
+---
+
+## Verification Plan
+
+### Manual Verification (Browser)
+
+Open [login.html](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/login.html) in a browser and verify each step:
+
+1. **Register button visible** — A "Register New EV Station" link appears below the login form.
+2. **Modal opens** — Clicking the link opens the registration modal with all fields.
+3. **Validation fires** — Submitting with empty fields shows error messages under each field.
+4. **Duplicate username** — Enter username `admin` → error: "Username already taken".
+5. **Successful registration** — Fill all fields correctly (unique username) → success message appears → modal closes.
+6. **Login with new credentials** — Use the newly registered station's username/password → redirected to [dashboard.html](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/dashboard.html).
+7. **Dashboard shows correct station name** — The dashboard title shows the registered station name.
+8. **Homepage station card** — Navigate to [index.html](file:///c:/Users/LENOVO/OneDrive/Desktop/04-4-2026/index.html) → the new station's city and card appear in the grid.
+9. **Booking works** — Click Book on the new station card → booking modal opens → booking saves successfully.
